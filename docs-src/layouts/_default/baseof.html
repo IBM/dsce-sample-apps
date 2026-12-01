@@ -54,6 +54,12 @@
   {{ $identify := resources.Get "js/identify.js" | fingerprint }}
   <script src="{{ $identify.RelPermalink }}" integrity="{{ $identify.Data.Integrity }}" crossorigin="anonymous"></script>
   {{- end }}
+  {{- /* Website Analytics Platform SDK (first-party, consent-aware). Rendered only when both values are configured; coexists with Segment above. */ -}}
+  {{- $wapSite := os.Getenv "HUGO_WAP_SITE_KEY" | default .Site.Params.wapSiteKey -}}
+  {{- $wapBase := os.Getenv "HUGO_WAP_BASE_URL" | default .Site.Params.wapBaseUrl -}}
+  {{- if and $wapSite $wapBase }}
+  <script async src="{{ $wapBase }}/sdk/wap.min.js" data-site="{{ $wapSite }}" data-endpoint="{{ $wapBase }}/api/v1/collect" data-profile="dsce" data-consent="{{ os.Getenv "HUGO_WAP_CONSENT" | default "cookieless" }}" data-siblings="ibm-self-serve-assets.github.io"></script>
+  {{- end }}
 </head>
 <body>
   {{ partial "global-header.html" (dict "page" . "showBack" (.Params.showBack | default false) "showUseCases" (.Params.showUseCases | default false) "title" .Title) }}
