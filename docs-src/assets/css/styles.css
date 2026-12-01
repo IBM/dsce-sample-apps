@@ -1505,60 +1505,44 @@ a.card-item {
 .landing-wrapper {
   display: flex;
   flex: 1;
-}
-
-.landing-hero-panel {
-  flex: 0 0 30%;
-  box-sizing: border-box;
+  width: 100%;
   background: #f1f7fc;
-  display: flex;
-  padding: 40px 60px;
-}
-
-.landing-hero-headline {
-  font-size: 58px;
-  font-weight: 200;
-  line-height: 1.15;
-  color: #161616;
-  margin: 0;
-  letter-spacing: -0.01em;
-}
-
-.landing-content-panel {
-  flex: 1;
+  align-items: center;
+  justify-content: center;
+  padding: 80px 24px;
   box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  padding: 80px 60px;
-  background: #ffffff;
 }
 
-.landing-intro-text {
+.landing-redirect-panel {
+  text-align: center;
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.landing-redirect-text {
   font-size: 22px;
-  line-height: 1.5;
+  line-height: 1.6;
   color: #161616;
   margin: 0 0 18px;
 }
 
-.landing-cta-btn {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  padding: 12px 24px;
-  background: #2f66d0;
-  color: #ffffff;
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  border: none;
-  cursor: pointer;
-  align-self: flex-start;
-  transition: background 0.15s ease;
+.landing-redirect-url {
+  display: inline-block;
+  margin: 8px 0;
+  color: #2f66d0;
+  text-decoration: underline;
+  word-break: normal;
 }
 
-.landing-cta-btn:hover {
-  background: #2f66d0;
+.landing-redirect-url:hover {
+  color: #0f62fe;
+}
+
+.landing-redirect-subtext {
+  font-size: 18px;
+  line-height: 1.5;
+  color: #525252;
+  margin: 0;
 }
 
 /* ==================== LANDING FOOTER ==================== */
