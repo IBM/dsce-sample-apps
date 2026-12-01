@@ -32,6 +32,9 @@
     <meta property="og:url" content="{{ .Permalink }}">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ .Title }}">
+    {{- if .IsHome }}
+    <meta http-equiv="refresh" content="10; url=https://ibm.github.io/partner-solution-hub">
+    {{- end }}
   {{- end -}}
 
   {{ $styles := resources.Get "css/styles.css" | fingerprint }}
