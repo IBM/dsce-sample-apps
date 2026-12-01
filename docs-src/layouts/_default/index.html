@@ -1,23 +1,14 @@
 {{ define "main" }}
   <div class="landing-wrapper">
-    <div class="landing-hero-panel">
-      <h1 class="landing-hero-headline">Accelerate and scale innovation with IBM technologies</h1>
-    </div>
-    <div class="landing-content-panel">
-      <p class="landing-intro-text">
-        <strong>Partner Solution Hub</strong> helps you explore, adapt, and build solutions with
-        <a href="https://ibm-self-serve-assets.github.io/building-blocks-docs/" target="_blank" rel="noopener">IBM Building Blocks</a>.
-        These use cases address a wide range of business and technical challenges with each including an interactive demo, system architecture, natural language specifications,
-        and source code to help you get started.
+    <div class="landing-redirect-panel">
+      <p class="landing-redirect-text">
+        <strong>Partner Solution Hub</strong> has moved to a new URL<br>
+        <a href="https://ibm.github.io/partner-solution-hub" class="landing-redirect-url">https://ibm.github.io/partner-solution-hub</a><br>
+        Please update your bookmarks.
       </p>
-      <p class="landing-intro-text">
-        Have a different challenge in mind?
-        <a href="https://github.com/IBM/dsce-sample-apps/issues/new?template=contact-us.yml" target="_blank" rel="noopener">Contact us</a>,
-        and let’s build a solution together.
+      <p class="landing-redirect-subtext">
+        You will be automatically redirected in <span id="landingCountdown">10</span> seconds.
       </p>
-      <a class="landing-cta-btn" href="{{ "demos/" | absURL }}">
-        Get Started &nbsp;&#8594;
-      </a>
     </div>
   </div>
   <footer class="landing-footer">
@@ -30,6 +21,23 @@
       <a href="https://www.ibm.com/accessibility" target="_blank" rel="noopener">Accessibility</a>
     </nav>
   </footer>
+  <script>
+    (function() {
+      var targetUrl = "https://ibm.github.io/partner-solution-hub";
+      var seconds = 10;
+      var countdownEl = document.getElementById("landingCountdown");
+      var interval = setInterval(function() {
+        seconds--;
+        if (countdownEl) {
+          countdownEl.textContent = seconds;
+        }
+        if (seconds <= 0) {
+          clearInterval(interval);
+          window.location.href = targetUrl;
+        }
+      }, 1000);
+    })();
+  </script>
 {{ end }}
 
 

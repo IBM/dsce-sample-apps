@@ -8,6 +8,7 @@
       <span class="global-header-brand-divider" aria-hidden="true"></span>
       <span class="global-header-brand-title">Partner Solution Hub</span>
     </div>
+    {{- if not .page.IsHome }}
     {{- $segmentKey := os.Getenv "HUGO_SEGMENT_API_KEY" | default .page.Site.Params.segmentApiKey -}}
     <nav class="header-actions" aria-label="Header actions">
       {{ $repoOwner := .page.Site.Params.githubRepoOwner }}
@@ -34,7 +35,9 @@
     });
     </script>
     {{- end }}
+    {{- end }}
   </div>
+  {{- if not .page.IsHome }}
   <div class="global-header global-header-breadcrumbs" aria-label="Breadcrumb">
     <a class="global-header-home" href="{{ site.Home.RelPermalink }}">
       <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
@@ -53,5 +56,6 @@
       <span class="global-header-current">{{ .title }}</span>
     {{ end }}
   </div>
+  {{- end }}
 </header>
 
