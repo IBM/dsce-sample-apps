@@ -37,6 +37,9 @@ jobs:
         working-directory: ./docs-src  # Runs Hugo inside your target subfolder
         env:
           HUGO_SEGMENT_API_KEY: ${{ secrets.HUGO_SEGMENT_API_KEY }}
+          HUGO_WAP_SITE_KEY: ${{ vars.WAP_SITE_KEY }}      # public site key from the platform (Website Configuration)
+          HUGO_WAP_BASE_URL: ${{ vars.WAP_BASE_URL }}      # e.g. https://analytics.example.com
+          HUGO_WAP_CONSENT: ${{ vars.WAP_CONSENT || 'cookieless' }}
         run: |
           REPO_NAME="${GITHUB_REPOSITORY#*/}" 
           # Write a production params overlay so githubRepo is always available.
