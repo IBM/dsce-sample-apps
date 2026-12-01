@@ -14,7 +14,7 @@
 ## 2. Pre-Demo Setup & Checklist
 
 1. **Access the Demo:**
-   * Open the demo on IBM Cloud Code Engine: [https://rfp-demo.2gfppzsd2sff.us-east.codeengine.appdomain.cloud]([text](https://rfp-demo.2gfppzsd2sff.us-east.codeengine.appdomain.cloud))
+   * Open the demo on IBM Cloud Code Engine: [https://rfp-demo.2gfppzsd2sff.us-east.codeengine.appdomain.cloud](https://rfp-demo.2gfppzsd2sff.us-east.codeengine.appdomain.cloud)
 2. **Verify Box Connection:**
    * Confirm the Box workspace badge in the upper navigation bar shows as connected.
    * If live Box tokens ever expire, the application includes automatic zero-downtime fallback to high-fidelity grounded context.
