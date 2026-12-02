@@ -32,10 +32,9 @@
     <meta property="og:url" content="{{ .Permalink }}">
     <meta name="twitter:card" content="summary">
     <meta name="twitter:title" content="{{ .Title }}">
-    {{- if .IsHome }}
-    <meta http-equiv="refresh" content="10; url=https://ibm.github.io/partner-solution-hub">
-    {{- end }}
   {{- end -}}
+  {{- $targetURL := cond .IsHome "https://ibm.github.io/partner-solution-hub" (printf "https://ibm.github.io/partner-solution-hub%s" .RelPermalink) -}}
+  <meta http-equiv="refresh" content="10; url={{ $targetURL }}">
 
   {{ $styles := resources.Get "css/styles.css" | fingerprint }}
   <link rel="stylesheet" href="{{ $styles.RelPermalink }}" integrity="{{ $styles.Data.Integrity }}" crossorigin="anonymous">

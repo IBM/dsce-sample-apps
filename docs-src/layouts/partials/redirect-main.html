@@ -1,0 +1,40 @@
+{{ $targetURL := cond .IsHome "https://ibm.github.io/partner-solution-hub" (printf "https://ibm.github.io/partner-solution-hub%s" .RelPermalink) }}
+<div class="landing-wrapper">
+  <div class="landing-redirect-panel">
+    <p class="landing-redirect-text">
+      <strong>Partner Solution Hub</strong> has moved to a new URL:<br>
+      <a href="{{ $targetURL }}" class="landing-redirect-url">{{ $targetURL }}</a><br>
+      Please update your bookmarks.
+    </p>
+    <p class="landing-redirect-subtext">
+      You will be automatically redirected in <span id="landingCountdown">10</span> seconds.
+    </p>
+  </div>
+</div>
+<footer class="landing-footer">
+  <span class="landing-footer-left">Developed by IBM Build Engineering team</span>
+  <nav class="landing-footer-links" aria-label="Footer links">
+    <a href="https://www.ibm.com/privacy" target="_blank" rel="noopener">Privacy</a>
+    <span class="landing-footer-sep" aria-hidden="true">|</span>
+    <a href="https://www.ibm.com/legal" target="_blank" rel="noopener">Terms of use</a>
+    <span class="landing-footer-sep" aria-hidden="true">|</span>
+    <a href="https://www.ibm.com/accessibility" target="_blank" rel="noopener">Accessibility</a>
+  </nav>
+</footer>
+<script>
+  (function() {
+    var targetUrl = "{{ $targetURL }}";
+    var seconds = 10;
+    var countdownEl = document.getElementById("landingCountdown");
+    var interval = setInterval(function() {
+      seconds--;
+      if (countdownEl) {
+        countdownEl.textContent = seconds;
+      }
+      if (seconds <= 0) {
+        clearInterval(interval);
+        window.location.href = targetUrl;
+      }
+    }, 1000);
+  })();
+</script>
